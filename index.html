@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLM Consulting Ltd. | It's Not Your People. It's Your Structure.</title>
+  <meta name="description" content="OLM Consulting Ltd. helps technical service organizations fix operational bottlenecks using the GAIN Method, replace owner-dependence with a written Keystone, and lighten office load with practical AI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B2A4A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23F2B301' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-size='22' font-weight='bold' fill='%23F2B301' text-anchor='middle'%3EOLM%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --navy-dark: #121D34;
+      --navy-soft: #2A3F6B;
+      --gold: #F2B301;
+      --gold-light: #FFD04D;
+      --gold-tint: #FFFBEB;
+      --slate: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --bg: #FFFFFF;
+      --bg-alt: #F8FAFC;
+      --error-bg: #FEF2F2;
+      --error-border: #DC2626;
+      --error-text: #991B1B;
+      --green-bg: #ECFDF5;
+      --green-text: #065F46;
+      --yellow-bg: #FFFBEB;
+      --yellow-text: #92400E;
+      --red-bg: #FEF2F2;
+      --red-text: #991B1B;
+      --radius: 8px;
+      --shadow: 0 10px 25px -5px rgba(27, 42, 74, 0.08), 0 8px 10px -6px rgba(27, 42, 74, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; width: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--slate);
+      background-color: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    main, header, footer, section { display: block; width: 100%; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    header {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--gold);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; gap: 16px; }
+    .brand { display: flex; flex-direction: row; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; flex-shrink: 0; }
+    .brand-logo { height: 52px; width: auto; flex-shrink: 0; display: block; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    nav ul { display: flex; list-style: none; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    nav a { color: #F1F5F9; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s ease; white-space: nowrap; }
+    nav a:hover { color: var(--gold); }
+    .nav-cta { background-color: var(--gold); color: var(--navy) !important; padding: 9px 16px; border-radius: 6px; font-weight: 700 !important; display: inline-block; }
+    .nav-cta:hover { background-color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 80px 0 88px;
+      border-bottom: 1px solid var(--navy-soft);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 48px; align-items: center; }
+    .hero-grid > * { min-width: 0; }
+    .eyebrow { display: inline-block; color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { font-size: 2.75rem; line-height: 1.15; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.015em; }
+    .hero p { font-size: 1.125rem; color: #E2E8F0; margin-bottom: 28px; max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-primary {
+      display: inline-block; background-color: var(--gold); color: var(--navy); font-weight: 700;
+      padding: 14px 24px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer;
+      font-size: 1rem; transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline-navy {
+      display: inline-block; background-color: #FFFFFF; color: var(--navy); font-weight: 700;
+      padding: 12px 20px; border-radius: 6px; text-decoration: none; border: 2px solid var(--navy);
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-outline-navy:hover { background-color: var(--bg-alt); }
+    .btn-secondary {
+      display: inline-block; background-color: transparent; color: #FFFFFF; font-weight: 600;
+      padding: 13px 22px; border-radius: 6px; text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.4); font-size: 1rem;
+    }
+    .btn-secondary:hover { border-color: var(--gold); background-color: rgba(255, 255, 255, 0.06); }
+    .hero-card {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(242, 179, 1, 0.55);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .hero-card h2 { font-size: 1.1rem; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .hero-card li { padding-left: 20px; position: relative; font-size: 0.96rem; color: #F1F5F9; }
+    .hero-card li::before { content: "▪"; color: var(--gold); position: absolute; left: 0; top: 0; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    section.alt { background-color: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header { max-width: 780px; margin-bottom: 44px; }
+    .section-label {
+      color: var(--navy); background-color: var(--gold); font-weight: 700; font-size: 0.76rem;
+      text-transform: uppercase; letter-spacing: 0.08em; display: inline-block; padding: 3px 10px;
+      border-radius: 4px; margin-bottom: 10px;
+    }
+    h2.section-title { font-size: 2rem; color: var(--navy); line-height: 1.22; margin-bottom: 14px; }
+    .section-intro { color: var(--muted); font-size: 1.05rem; }
+
+    /* Story Rows */
+    .story-stack { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+    .story-row {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center;
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 5px solid var(--navy);
+      border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); width: 100%;
+    }
+    .story-row > * { min-width: 0; }
+    .story-row.gold-accent { border-left-color: var(--gold); }
+    .story-step { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; }
+    .story-text h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 12px; }
+    .story-text p { color: var(--muted); font-size: 0.98rem; margin-bottom: 10px; }
+    .theme-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 0.93rem; color: var(--slate); }
+    .theme-list li strong { color: var(--navy); }
+    .story-visual { background-color: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 12px; }
+    .story-visual img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .diagram-caption { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); }
+    .diagram-caption strong { color: var(--navy); }
+
+    /* GAIN Pillars 2x2 Grid with Embedded Diagrams */
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; width: 100%; }
+    .pillars-grid > * { min-width: 0; }
+    .pillar-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+    .pillar-badge { display: inline-block; align-self: flex-start; background-color: var(--navy); color: var(--gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
+    .pillar-card h3 { font-size: 1.25rem; color: var(--navy); }
+    .pillar-card p { color: var(--muted); font-size: 0.97rem; }
+    .pillar-visual { margin-top: auto; background-color: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+    .pillar-visual img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .callout-note { margin-top: 2px; padding: 12px 14px; background-color: var(--gold-tint); border-left: 4px solid var(--gold); border-radius: 4px; font-size: 0.9rem; color: var(--navy); }
+
+    /* Dual-Track Interactive Diagnostic + Local Sandbox Bar */
+    .diagnostic-shell { background: #FFFFFF; border: 2px solid var(--navy); border-radius: 12px; padding: 36px; box-shadow: var(--shadow); width: 100%; }
+    .sandbox-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--gold-tint); border: 1px solid var(--gold); border-radius: 6px;
+      padding: 10px 16px; margin-bottom: 20px; font-size: 0.86rem; color: var(--navy);
+    }
+    .btn-link-reset {
+      background: none; border: none; color: var(--navy); font-weight: 700; text-decoration: underline;
+      cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-link-reset:hover { color: var(--error-text); }
+
+    .track-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+    .track-btn {
+      text-align: left; padding: 18px 20px; border-radius: var(--radius); border: 2px solid var(--border);
+      background: var(--bg-alt); cursor: pointer; transition: all 0.2s ease;
+    }
+    .track-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--gold); box-shadow: var(--shadow); }
+    .track-btn .t-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+      background: var(--gold); color: var(--navy);
+    }
+    .track-btn h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .track-btn p { font-size: 0.86rem; opacity: 0.88; }
+
+    .role-context-card {
+      background: var(--bg-alt); border: 1px solid var(--border); border-left: 5px solid var(--navy);
+      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 22px;
+    }
+    .role-context-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+    .role-context-card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+    .role-grid-4 { display: grid; grid-template-columns: 1.1fr 1.2fr 0.95fr 0.95fr; gap: 12px; }
+
+    .theme-block {
+      border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 22px; background: #FFFFFF;
+    }
+    .theme-block-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .theme-block-header h3 { font-size: 1.15rem; color: var(--navy); }
+    .theme-block-header span { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+
+    .q-row {
+      display: grid; grid-template-columns: 1.6fr 0.75fr 0.65fr; gap: 12px; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .q-row:last-child { border-bottom: none; }
+    .q-row.quick-only { grid-template-columns: 1.75fr 0.85fr; }
+    .q-text { font-size: 0.94rem; color: var(--slate); }
+    .q-text strong { color: var(--navy); }
+
+    .diag-select, .wf-select, .cost-input {
+      width: 100%; padding: 9px 10px; border: 1.5px solid #CBD5E1; border-radius: 6px;
+      font-size: 0.88rem; font-weight: 600; color: var(--navy); background-color: #FFFFFF;
+    }
+    .diag-select.unanswered { border-color: var(--gold); background-color: var(--gold-tint); }
+    .wf-select { font-weight: 500; color: var(--slate); }
+    .wf-select.highlight-wf { border-color: var(--gold); background-color: var(--gold-tint); }
+
+    .optional-context-box {
+      background: var(--bg-alt); border: 1px solid var(--border); border-left: 4px solid var(--gold);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 24px;
+    }
+    .optional-context-box h4 { color: var(--navy); font-size: 1rem; margin-bottom: 6px; }
+    .optional-context-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .context-grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+
+    .diag-gate-box { background-color: var(--navy); color: #FFFFFF; border-radius: var(--radius); padding: 28px; border: 2px solid var(--gold); }
+    .diag-gate-box h3 { color: var(--gold); font-size: 1.25rem; margin-bottom: 6px; }
+    .diag-gate-box p { color: #E2E8F0; font-size: 0.94rem; margin-bottom: 18px; }
+    .diag-gate-fields { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .diag-gate-fields input { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #CBD5E1; font-size: 0.94rem; }
+
+    /* Generated Report View */
+    .report-output { display: none; margin-top: 28px; background: #FFFFFF; border: 2px solid var(--gold); border-radius: var(--radius); padding: 32px; }
+    .report-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--navy); margin-bottom: 22px; }
+    .report-header h3 { font-size: 1.45rem; color: var(--navy); }
+    .report-meta { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    .confidence-pill {
+      display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 4px;
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .conf-low { background: var(--yellow-bg); color: var(--yellow-text); border: 1px solid var(--gold); }
+    .conf-high { background: var(--green-bg); color: var(--green-text); border: 1px solid #10B981; }
+
+    .vantage-callout {
+      background: var(--gold-tint); border: 1px solid var(--gold); border-left: 5px solid var(--gold);
+      border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; font-size: 0.9rem; color: var(--navy);
+    }
+
+    .score-banner {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      background: var(--bg-alt); border: 1px solid var(--border); border-left: 6px solid var(--gold);
+      padding: 18px 22px; border-radius: var(--radius); margin-bottom: 22px;
+    }
+    .score-kpi-label { font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .score-big { font-size: 1.75rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .badge-band { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; }
+    .band-green { background: var(--green-bg); color: var(--green-text); }
+    .band-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+    .band-red { background: var(--red-bg); color: var(--red-text); }
+
+    .report-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 0.92rem; }
+    .report-table th { background: var(--navy); color: #FFFFFF; text-align: left; padding: 10px 14px; }
+    .report-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+    .rule-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 5px solid var(--navy);
+      border-radius: var(--radius); padding: 18px 20px; margin-top: 18px;
+    }
+    .rule-card h4 { color: var(--navy); font-size: 1.02rem; margin-bottom: 8px; }
+    .rule-card p { font-size: 0.93rem; color: var(--slate); margin-bottom: 6px; }
+
+    .field-exercise-box {
+      background: var(--navy); color: #FFFFFF; border: 2px solid var(--gold);
+      border-radius: var(--radius); padding: 22px; margin-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .field-exercise-box h4 { color: var(--gold); font-size: 1.08rem; margin-bottom: 4px; }
+    .field-exercise-box p { color: #E2E8F0; font-size: 0.9rem; max-width: 640px; }
+
+    /* Whitepaper Box */
+    .whitepaper-box {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF; border-radius: 12px; padding: 44px; border: 2px solid var(--gold);
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; box-shadow: var(--shadow); width: 100%;
+    }
+    .whitepaper-box > * { min-width: 0; }
+    .whitepaper-box h2 { font-size: 1.85rem; line-height: 1.22; margin-bottom: 14px; }
+    .whitepaper-box p { color: #E2E8F0; margin-bottom: 18px; font-size: 0.98rem; }
+    .wp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.93rem; color: #F8FAFC; }
+    .wp-list li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+    .capture-panel { background-color: #FFFFFF; color: var(--slate); padding: 28px; border-radius: var(--radius); }
+    .capture-panel h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 6px; }
+    .capture-panel .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .form-group label .opt { font-weight: 400; color: var(--muted); }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.95rem; }
+    .form-group input.input-invalid { border-color: var(--error-border); background-color: var(--error-bg); }
+    .field-error { display: none; color: var(--error-text); font-size: 0.8rem; font-weight: 600; margin-top: 4px; }
+    .privacy-note { margin-top: 10px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .casl-consent-row {
+      display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 14px;
+      padding: 10px 12px; border-radius: 6px; font-size: 0.84rem; line-height: 1.45;
+    }
+    .casl-consent-row.dark {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(242, 179, 1, 0.45); color: #F1F5F9;
+    }
+    .casl-consent-row.light {
+      background: var(--bg-alt); border: 1px solid var(--border); color: var(--slate);
+    }
+    .casl-consent-row input[type="checkbox"] {
+      width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); cursor: pointer;
+    }
+    .casl-consent-row label { cursor: pointer; font-weight: 400; margin: 0; color: inherit; }
+    .capture-panel .btn-primary { width: 100%; text-align: center; margin-top: 4px; }
+    .form-status { margin-top: 12px; padding: 12px; border-radius: 6px; background-color: var(--gold-tint); border: 1px solid var(--gold); color: var(--navy); font-size: 0.9rem; display: none; }
+    .form-status a { color: var(--navy); font-weight: 700; }
+
+    /* Cards & About & Footer */
+    .card { background: #FFFFFF; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .card.gold-top { border-top-color: var(--gold); }
+    .card h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; width: 100%; }
+    .about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; width: 100%; }
+    .headshot-wrap { border-radius: var(--radius); overflow: hidden; border: 3px solid var(--gold); background-color: var(--navy); box-shadow: var(--shadow); }
+    .headshot-wrap img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .about-content h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 4px; }
+    .about-role { color: var(--navy); background-color: var(--gold); display: inline-block; padding: 2px 10px; border-radius: 4px; font-weight: 700; font-size: 0.88rem; margin-bottom: 16px; }
+    .about-content p { color: var(--slate); margin-bottom: 14px; font-size: 0.98rem; }
+    .mission-box { margin-top: 22px; background: #FFFFFF; border: 1px solid var(--border); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+    .mission-box h4 { color: var(--navy); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .mission-box p { margin-bottom: 0; }
+    .mission-box .mission-tagline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--navy); font-weight: 700; }
+    footer { background-color: var(--navy); color: #E2E8F0; padding: 48px 0 36px; border-top: 3px solid var(--gold); }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+    .footer-brand { color: #FFFFFF; font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
+    .footer-tagline { color: var(--gold); font-size: 0.92rem; }
+    .footer-contact a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    .footer-contact a:hover { color: var(--gold); }
+    .footer-bottom { padding-top: 20px; font-size: 0.84rem; color: #CBD5E1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 1100px) {
+      .brand-sub { display: none; }
+      nav ul { gap: 14px; }
+      nav a { font-size: 0.86rem; }
+    }
+    @media (max-width: 900px) {
+      .nav-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 24px; }
+      nav ul { justify-content: flex-start; gap: 10px 16px; }
+      .hero-grid, .whitepaper-box, .about-grid, .story-row, .q-row, .q-row.quick-only, .score-banner, .context-grid-3 { grid-template-columns: 1fr; }
+      .track-switcher, .pillars-grid, .audience-grid { grid-template-columns: 1fr; }
+      .diag-gate-fields, .role-grid-4 { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 2.15rem; }
+      .headshot-wrap { max-width: 240px; }
+    }
+    @media (max-width: 600px) {
+      nav ul { gap: 8px 14px; }
+      .nav-cta { padding: 7px 12px; }
+      .eyebrow { font-size: 0.74rem; }
+      header { position: static; }
+      .whitepaper-box, .diagnostic-shell { padding: 24px 16px; }
+      .form-row-2, .diag-gate-fields, .role-grid-4 { grid-template-columns: 1fr; gap: 8px; }
+      .report-table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #report-output, #report-output * { visibility: visible; }
+      #report-output { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <img src="11-olm-logo-20261103.png" alt="OLM Consulting Ltd. logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">OLM Consulting Ltd.</span>
+          <span class="brand-sub">Organization • Leadership • Management</span>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#method">The GAIN Method</a></li>
+          <li><a href="#diagnostic">Diagnostic</a></li>
+          <li><a href="#whitepaper">Whitepaper</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="nav-cta">Start a Conversation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Ajax, Ontario • Serving Technical &amp; Field Service Organizations of Every Size</span>
+          <h1>It’s Not Your People.<br />It’s Your Structure.</h1>
+          <p>
+            When rules, spending limits, and handoffs live only in the owner’s head, you become the keystone of your business. Take you out, and everything stalls. Using the <strong>GAIN Method</strong>, we replace owner-dependence with a written operating Keystone and practical, human-checked AI so your business runs smoothly without constant rescue.
+          </p>
+          <div class="hero-actions">
+            <a href="#diagnostic" class="btn-primary">Run Structural Gap Diagnostic</a>
+            <a href="#whitepaper" class="btn-secondary">Get the Whitepaper PDF</a>
+          </div>
+          <p style="margin-top: 14px; font-size: 0.9rem; color: #CBD5E1; margin-bottom: 0;">
+            Already have your scores or Two-Week Rescue Log? Email <a href="mailto:rob@olmconsulting.ca" style="color: var(--gold); font-weight: 700; text-decoration: none;">rob@olmconsulting.ca</a> for a free 20-minute score review.
+          </p>
+        </div>
+        <aside class="hero-card" aria-label="Signs of structural bottleneck">
+          <h2>Does Your Week Look Like This?</h2>
+          <ul>
+            <li>Capable lead technicians call to ask permission on routine parts purchases ($350) and minor scope changes.</li>
+            <li>Important site notes and billing details drop between dispatch, field work, and invoicing.</li>
+            <li>Late-day schedule additions trigger rushed closeouts, return visits, and evening admin work.</li>
+            <li>Your strongest people absorb the structural gaps while you handle forty small interruptions a day.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- THE PROBLEM -->
+    <section id="problem">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Why Good Teams Stall</span>
+          <h2 class="section-title">How Accidental Architecture Turns a Business Back Into a Job</h2>
+          <p class="section-intro">
+            Most service firms grow by patching yesterday’s emergencies. Over time, that builds Accidental Architecture: an unwritten way of working where the owner is the keystone piece everything leans on, wearing out good staff and depressing transferable business value.
+          </p>
+        </div>
+
+        <div class="story-stack">
+          <article class="story-row">
+            <div class="story-text">
+              <span class="story-step">01 • Where Friction Starts</span>
+              <h3>Five Recurring Gap Themes</h3>
+              <p>
+                A clean morning schedule unravels fast when rules, limits, and handoffs live only in people’s heads. Recurring problems fall into five observable themes:
+              </p>
+              <ul class="theme-list">
+                <li><strong>1. Waiting &amp; Delays:</strong> Jobs stall because parts, site access, or information aren't ready.</li>
+                <li><strong>2. Scope &amp; Variability:</strong> Routine work expands on site without written change limits.</li>
+                <li><strong>3. Decisions &amp; Escalation:</strong> Staff don't know what they can decide, so calls climb to the owner.</li>
+                <li><strong>4. Human Absorption:</strong> Reliable heroes skip breaks, stay late, and cover broken handoffs.</li>
+                <li><strong>5. Profit &amp; Outcome Impact:</strong> Rework, callbacks, and unbilled time quietly erode margin.</li>
+              </ul>
+            </div>
+            <div class="story-visual">
+              <img src="01-olm-plan-vs-workday.png" alt="Comparison showing The Plan from 8:00 to 3:00 versus the Actual Workday delayed by waiting, missing parts, and expanding tasks" />
+            </div>
+          </article>
+
+          <article class="story-row gold-accent">
+            <div class="story-text">
+              <span class="story-step">02 • What It Costs Your Team</span>
+              <h3>Three Operational Loads</h3>
+              <p>
+                Human absorption is where structural gaps cost your people every day. Missing structure does not disappear. It drains your strongest staff simultaneously through late-night rework (Time Load), constant second-guessing without clear limits (Thinking Load), and friction with frustrated customers (Energy Load).
+              </p>
+            </div>
+            <div class="story-visual">
+              <img src="02-olm-three-demands.png" alt="Three pressure tanks showing Time, Thinking, and Energy draining simultaneously when structure is broken" />
+            </div>
+          </article>
+
+          <article class="story-row">
+            <div class="story-text">
+              <span class="story-step">03 • The Structural Fix</span>
+              <h3>A Written Keystone</h3>
+              <p>
+                Redrawing the org chart changes nothing about how work moves from Estimating to Dispatch, Field Work, and Billing. Replacing the owner-shaped keystone with written rules, decision limits, and shared SOPs frees your crew to decide on site and turns your job back into a sellable business.
+              </p>
+            </div>
+            <div class="story-visual">
+              <img src="03-olm-founder-to-system-keystone.png" alt="Arch diagram comparing Beginning where the Founder is the Keystone holding up Estimating, Dispatch, Field Work, and Billing versus Goal where The System is the Keystone" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE GAIN METHOD -->
+    <section id="method" class="alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">The OLM Operations Framework</span>
+          <h2 class="section-title">The GAIN Method: Four Steps to Build a Written Keystone</h2>
+          <p class="section-intro">
+            We coach leaders, managers, and frontline teams through a continuous four-step cycle that builds your written Keystone while keeping human judgment firmly in charge.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-badge">G • Step 1 • Map the Work</span>
+            <h3>Get the Real Picture</h3>
+            <p>
+              Write down how work actually runs from the first call to the paid invoice. See how the pieces connect, where handoffs break down, and log real escalations across the five recurring gap themes, spotting who has been quietly covering the gaps before buying new software or redrawing the org chart.
+            </p>
+            <div class="pillar-visual">
+              <img src="04-olm-gain-get-the-real-picture.png" alt="Find the Gaps diagram showing a broken bridge gap covered by a person holding a plank, illustrating how people cover system gaps until they are fixed" />
+              <div class="diagram-caption">
+                <strong>Thank Your Heroes, Then Fix the System:</strong> Spot where strong staff manually bridge broken handoffs before those people burn out or leave.
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">A • Step 2 • Fix the Gaps &amp; Cut the Waste</span>
+            <h3>Align the Systems</h3>
+            <p>
+              Close the gaps your heroes have been covering. Strip out steps that add no value, tighten handoffs, name one owner for each core workflow, give field leads written spending and scope limits ($350 per-work-order parts cap), and turn recurring clashes into plain-English <strong>WHEN / WE / SO THAT</strong> rules to form your written Keystone.
+            </p>
+            <div class="pillar-visual">
+              <img src="05-olm-gain-align-systems.png" alt="Align the Systems diagram showing Frontline Decision Limits up to $350 for Technicians, $351 to $1,000 for Supervisors, $1,001 to $2,000 for Managers, Above $2,000 for Owners, and a WHEN WE SO THAT rule card" />
+              <div class="diagram-caption">
+                <strong>Written Decision Rights &amp; Rules:</strong> Clear spending thresholds and WHEN / WE / SO THAT rules let technicians decide on site without calling the owner.
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">I • Step 3 • Add the Right Tools</span>
+            <h3>Improve the Flow</h3>
+            <p>
+              Strengthen your clean process with structured AI assistants grounded in your Keystone’s pricing rules, standards, and templates, cutting routine office and closeout drafting time while a qualified person checks every draft before it goes out.
+            </p>
+            <div class="callout-note">
+              <strong>Assistants first, agents when ready:</strong> Assistants help your people draft and verify; autonomous agents take multi-step actions and must be bounded by written rules, restricted permissions, and human oversight.
+            </div>
+            <div class="pillar-visual">
+              <img src="06-olm-gain-improve-flow.png" alt="Improve the Flow diagram showing Written Keystone feeding an AI Assistant that drafts summaries for Human Sign-Off before Client and Field Delivery" />
+              <div class="diagram-caption">
+                <strong>Grounded AI With Human Sign-Off:</strong> Your written Keystone feeds the AI assistant, and a qualified person verifies every output before release.
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">N • Step 4 • Track a Few Numbers Every Week</span>
+            <h3>Navigate by the Numbers</h3>
+            <p>
+              Tie five leading indicators to your goals every Monday so gains stick and all paddles row the same way: billable utilization (&ge; 80%), return visits (&le; 2%), quote turnaround (&le; 24 hrs), uninvoiced completed work (&le; 2 days), and routine owner escalations (0&ndash;2/wk), each with Green, Yellow, and Red ranges. When a number turns red, it points to the next gap and the cycle starts again.
+            </p>
+            <div class="pillar-visual">
+              <img src="07-olm-gain-navigate-numbers.png" alt="Navigate by the Numbers Monday Operational Scorecard showing five indicators with Green, Yellow, and Red threshold bands" />
+              <div class="diagram-caption">
+                <strong>The Monday Operational Scorecard:</strong> Five leading indicators with clear Green, Yellow, and Red bands show immediately where to focus next.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED TWO-TRACK INTERACTIVE DIAGNOSTIC WITH BROWSER SANDBOX MEMORY -->
+    <section id="diagnostic">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Free Interactive Assessment</span>
+          <h2 class="section-title">Run Your Structural Gap Diagnostic</h2>
+          <p class="section-intro">
+            Choose the <strong>3-Minute Quick Pulse</strong> (15 questions, 3 per section for a directional read) or the <strong>Broader GAIN Diagnostic</strong> (40 questions, 8 per section, workflow tagging, and annual friction cost). If you start with the Quick Pulse, upgrading asks only the remaining 25 questions. Your answers save in your browser on this device, so you can finish anytime and generate a personalized <strong>OLM Diagnostic Report</strong>.
+          </p>
+        </div>
+
+        <div class="diagnostic-shell">
+          <div class="sandbox-bar no-print">
+            <span id="sandbox-status-text">Your answers save in this browser on this device, so you can stop and come back later. No account needed.</span>
+            <button type="button" class="btn-link-reset" onclick="resetLocalSandbox()">Clear Saved Answers</button>
+          </div>
+
+          <div class="track-switcher no-print" role="tablist" aria-label="Choose diagnostic depth">
+            <button type="button" id="btn-track-quick" class="track-btn active" onclick="setDiagnosticTrack('quick')">
+              <span class="t-badge">~3 Minutes • 15 Questions (3 per Section)</span>
+              <h3>Quick Pulse Scan</h3>
+              <p>Covers all 5 themes with 3 core questions each. Fast directional score (Moderate Confidence).</p>
+            </button>
+            <button type="button" id="btn-track-full" class="track-btn" onclick="setDiagnosticTrack('full')">
+              <span class="t-badge">10–15 Minutes • 40 Questions (8 per Section)</span>
+              <h3>Broader GAIN Diagnostic &amp; Pressure Check</h3>
+              <p>All 40 symptoms, workflow hotspots, and annual friction cost (Full 40-Item Coverage).</p>
+            </button>
+          </div>
+
+          <div class="role-context-card no-print" id="role-context-card">
+            <h4>Step 1: Your Business Size, Role &amp; Tenure (Calibrates Visibility &amp; Vantage Point)</h4>
+            <p>Different roles see different parts of the operation. Selecting your organization size, role, and tenure lets you mark items outside your line of sight as <strong>N/A</strong> without skewing your score, and tailors your report's vantage insights.</p>
+            <div class="role-grid-4">
+              <div>
+                <label for="ctx-biz-category" style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Business Category *</label>
+                <select id="ctx-biz-category" class="diag-select" onchange="handleBizCategoryChange()">
+                  <option value="">Select size...</option>
+                  <option value="Small / Micro Business">Small Business (incl. Micro)</option>
+                  <option value="Medium / Large Business">Medium to Large Business</option>
+                </select>
+              </div>
+              <div>
+                <label for="ctx-role-level" style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Your Role *</label>
+                <select id="ctx-role-level" class="diag-select" onchange="saveSandboxState()">
+                  <option value="">Select business category first...</option>
+                </select>
+              </div>
+              <div>
+                <label for="ctx-years-company" style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Years at Company *</label>
+                <select id="ctx-years-company" class="diag-select" onchange="saveSandboxState()">
+                  <option value="">Select tenure...</option>
+                  <option value="Less than 6 months">Less than 6 months</option>
+                  <option value="6 months to 1 year">6 months to 1 year</option>
+                  <option value="1 to 3 years">1 to 3 years</option>
+                  <option value="3 to 5 years">3 to 5 years</option>
+                  <option value="5 to 10 years">5 to 10 years</option>
+                  <option value="10+ years">10+ years</option>
+                </select>
+              </div>
+              <div>
+                <label for="ctx-years-role" style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Years in Current Role *</label>
+                <select id="ctx-years-role" class="diag-select" onchange="saveSandboxState()">
+                  <option value="">Select tenure...</option>
+                  <option value="Less than 6 months">Less than 6 months</option>
+                  <option value="6 months to 1 year">6 months to 1 year</option>
+                  <option value="1 to 3 years">1 to 3 years</option>
+                  <option value="3 to 5 years">3 to 5 years</option>
+                  <option value="5 to 10 years">5 to 10 years</option>
+                  <option value="10+ years">10+ years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="diag-questions-container" class="no-print"></div>
+
+          <div class="optional-context-box no-print" id="context-box">
+            <h4 id="context-title">Primary Bottleneck Workflow &amp; Friction Cost (Optional)</h4>
+            <p id="context-desc">Select where delays hit hardest, and optionally enter weekly hours lost to rework/interruptions to estimate your annual cost of friction (52-week basis).</p>
+            <div class="context-grid-3">
+              <div id="quick-wf-wrap">
+                <label style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Primary Bottleneck Workflow</label>
+                <select id="quick-primary-wf" class="diag-select" onchange="saveSandboxState()">
+                  <option value="" selected>Choose one</option>
+                  <option value="Scheduling and dispatch">Scheduling and dispatch</option>
+                  <option value="Field work and closeout">Field work and closeout</option>
+                  <option value="Parts and purchasing">Parts and purchasing</option>
+                  <option value="Quoting and estimating">Quoting and estimating</option>
+                  <option value="Billing and collections">Billing and collections</option>
+                  <option value="Hiring and onboarding">Hiring and onboarding</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Est. Hours Lost / Week <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
+                <input type="number" id="ctx-hours" class="cost-input" min="0" max="200" placeholder="e.g., 8" oninput="saveSandboxState()" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px;">Loaded Hourly Cost CAD $ <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
+                <input type="number" id="ctx-rate" class="cost-input" min="0" max="500" placeholder="e.g., 85" oninput="saveSandboxState()" />
+              </div>
+            </div>
+          </div>
+
+          <form id="diagnostic-form" class="diag-gate-box no-print" novalidate>
+            <h3>Generate Your Custom Diagnostic Report</h3>
+            <p>Enter your name and email to unlock your scored 5-Theme Gap Profile, tailored WHEN / WE / SO THAT rule, and printable PDF report. We collect your name and email to deliver your report and offer a free 20-minute score review. De-identified diagnostic scores (with name, email, and company stripped) are logged separately for industry benchmark research.</p>
+            <div class="diag-gate-fields">
+              <input type="text" id="diag-first-name" placeholder="First Name *" oninput="saveSandboxState()" required />
+              <input type="text" id="diag-last-name" placeholder="Last Name *" oninput="saveSandboxState()" required />
+              <input type="email" id="diag-email" placeholder="Work Email *" oninput="saveSandboxState()" required />
+              <input type="text" id="diag-company" placeholder="Company (Optional)" oninput="saveSandboxState()" />
+            </div>
+            <div class="casl-consent-row dark">
+              <input type="checkbox" id="diag-casl-optin" />
+              <label for="diag-casl-optin">Yes, send me occasional practical notes and updates from OLM Consulting Ltd. (Ajax, Ontario). You can unsubscribe at any time.</label>
+            </div>
+            <div id="diag-error" class="field-error" style="background:#FEF2F2; padding:8px 12px; border-radius:4px; margin-bottom:10px;" role="alert">
+              Please enter your first name, last name, and a valid work email address.
+            </div>
+            <button type="submit" class="btn-primary">Generate My Custom Report Now</button>
+            <p style="margin-top:10px; font-size:0.78rem; color:#CBD5E1; line-height:1.45;">
+              Privacy &amp; Retention: Contact details and de-identified research records are stored in Google Workspace (which may be hosted outside Canada). Contact records are retained for up to 24 months unless you unsubscribe or request deletion at <a href="mailto:rob@olmconsulting.ca" style="color:var(--gold);">rob@olmconsulting.ca</a>.
+            </p>
+          </form>
+
+          <div id="report-output" class="report-output" aria-live="polite">
+            <div class="report-header">
+              <div>
+                <span class="section-label">OLM Consulting Ltd. • Diagnostic Brief</span>
+                <h3 id="report-title">Structural Gap Diagnostic Report</h3>
+                <div class="report-meta" id="report-meta"></div>
+                <div id="report-confidence-badge" class="confidence-pill"></div>
+              </div>
+              <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" id="btn-upgrade-track" class="btn-outline-navy" onclick="upgradeToBroaderDiagnostic()" style="display:none;">
+                  Complete Remaining 25 Questions (Broader Diagnostic)
+                </button>
+                <button type="button" class="btn-primary" onclick="window.print()">Download / Save Report as PDF</button>
+              </div>
+            </div>
+
+            <div id="report-vantage-callout" class="vantage-callout" style="display:none;"></div>
+
+            <div class="score-banner">
+              <div>
+                <div class="score-kpi-label">Overall Friction Score</div>
+                <div class="score-big" id="report-score-text">0 / 100</div>
+              </div>
+              <div>
+                <div class="score-kpi-label">#1 Priority Theme &amp; Workflow</div>
+                <div style="font-size:1.05rem; font-weight:700; color:var(--navy); margin-top:4px;" id="report-hotspot-text">Not yet scored</div>
+              </div>
+              <div>
+                <div class="score-kpi-label">Est. Annual Capacity Impact (52 Wks)</div>
+                <div style="font-size:1.05rem; font-weight:700; color:var(--navy); margin-top:4px;" id="report-cost-text">Not entered</div>
+              </div>
+            </div>
+
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>GAIN Diagnostic Theme</th>
+                  <th>Score (Out of 32)</th>
+                  <th>Band</th>
+                  <th>Recommended Structural Action</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body"></tbody>
+            </table>
+
+            <div id="report-wf-breakdown" style="margin-bottom:18px; font-size:0.92rem; color:var(--slate);"></div>
+
+            <div class="rule-card" id="report-rule-card"></div>
+
+            <div class="field-exercise-box no-print">
+              <div>
+                <h4>Next Field Step: The Two-Week Owner Rescue Log (Printable PDF)</h4>
+                <p>
+                  You can't observe two weeks of live structural delays in a single online sitting. Print this 3-page Rescue Log and record avoidable delays over the next 10 working days, then book a free 20-minute score review at <strong>rob@olmconsulting.ca</strong>.
+                </p>
+              </div>
+              <div>
+                <a href="09-olm-worksheet-two-week-owner-rescue-log.pdf" target="_blank" rel="noopener" class="btn-primary">Download 2-Week Rescue Log PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHITEPAPER DOWNLOAD / EMAIL CAPTURE -->
+    <section id="whitepaper" class="alt">
+      <div class="container">
+        <div class="whitepaper-box">
+          <div>
+            <span class="eyebrow">Free Practitioner Whitepaper</span>
+            <h2>Every Business Has a Keystone: The GAIN Method for Technical Service Firms</h2>
+            <p>
+              A practical four-step guide, complete with Charlie’s Tuesday field service case study, for replacing owner bottlenecks with a written operating system.
+            </p>
+            <p style="font-weight: 700; color: var(--gold); margin-bottom: 10px;">
+              What You Will Learn Inside:
+            </p>
+            <ul class="wp-list">
+              <li>How Accidental Architecture turns an owner into the sole keystone everything leans on</li>
+              <li>How to map real work across the five gap themes and spot who is quietly absorbing them</li>
+              <li>How to set written frontline limits ($350 parts cap) and WHEN / WE / SO THAT rules</li>
+              <li>How to deploy Keystone-grounded AI assistants safely before moving to bounded agents</li>
+              <li>How to steer every Monday with five leading indicators and Green / Yellow / Red bands</li>
+            </ul>
+          </div>
+
+          <div class="capture-panel">
+            <h3>Get the Whitepaper PDF</h3>
+            <p class="sub">Enter your details below to receive the whitepaper PDF and unlock immediate access.</p>
+            <form id="whitepaper-form" action="https://formsubmit.co/rob@olmconsulting.ca" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="Whitepaper Request: Every Business Has a Keystone - The GAIN Method" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="lead-first-name">First Name</label>
+                  <input type="text" id="lead-first-name" name="firstName" placeholder="e.g., Charlie" required />
+                  <div id="first-name-error" class="field-error" role="alert">Please enter your first name.</div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-last-name">Last Name</label>
+                  <input type="text" id="lead-last-name" name="lastName" placeholder="e.g., Miller" required />
+                  <div id="last-name-error" class="field-error" role="alert">Please enter your last name.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="lead-email">Email Address</label>
+                <input type="email" id="lead-email" name="email" placeholder="charlie@yourcompany.ca" required />
+                <div id="email-error" class="field-error" role="alert">Please enter a valid email address (for example, name@company.ca).</div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="lead-company">Company <span class="opt">(Optional)</span></label>
+                  <input type="text" id="lead-company" name="company" placeholder="e.g., Northstar Mechanical" />
+                </div>
+                <div class="form-group">
+                  <label for="lead-role">Title / Role <span class="opt">(Optional)</span></label>
+                  <input type="text" id="lead-role" name="titleRole" placeholder="e.g., Owner / GM" />
+                </div>
+              </div>
+              <div class="casl-consent-row light">
+                <input type="checkbox" id="wp-casl-optin" />
+                <label for="wp-casl-optin">Yes, send me occasional practical notes and updates from OLM Consulting Ltd. (Ajax, Ontario). You can unsubscribe at any time.</label>
+              </div>
+              <button type="submit" class="btn-primary">Send &amp; Unlock Whitepaper PDF</button>
+            </form>
+            <p class="privacy-note">We collect your name and email to send the requested PDF. Data is stored in Google Workspace (which may be hosted outside Canada) and retained up to 24 months unless you unsubscribe or request deletion at <a href="mailto:rob@olmconsulting.ca" style="color:var(--navy); font-weight:600;">rob@olmconsulting.ca</a>.</p>
+            <div id="form-status" class="form-status" role="status">
+              Thank you. Your whitepaper is unlocked:
+              <a href="10-olm-whitepaper-gain-method-v2.8-20261204.pdf" target="_blank" rel="noopener">
+                Open the Whitepaper PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE SERVE -->
+    <section id="who-we-help">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Who We Help</span>
+          <h2 class="section-title">Built for Technical Service Organizations of Any Size</h2>
+          <p class="section-intro">
+            In larger corporations, frontline solutions are often buried beneath layers of hierarchy, making root causes hard to see. Working closely with small and mid-sized businesses, where the front line sits right beside management, allowed us to test and sharpen practical tools that work in the real world and scale cleanly into larger enterprises. Whether you lead a growing owner-operated firm or a multi-site corporation dispatching skilled technicians across mechanical, electrical, plumbing, HVAC, building systems, water treatment, and specialty service trades, we help replace daily firefighting with clear structure, higher profitability, and stronger business value.
+          </p>
+        </div>
+        <div class="audience-grid">
+          <article class="card">
+            <h3>Owners &amp; Executive Leaders</h3>
+            <p>
+              Founders, general managers, and operations executives who want an ordinary week to run smoothly without constant escalations, late-night quoting, or performance that depends on daily heroics.
+            </p>
+          </article>
+          <article class="card gold-top">
+            <h3>Operations Managers, Field Leads &amp; Coordinators</h3>
+            <p>
+              Branch managers, service supervisors, dispatchers, and lead technicians who need clear spending and scope limits, clean office-to-field handoffs, and practical AI tools that cut repetitive paperwork.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="alt">
+      <div class="container about-grid">
+        <div class="headshot-wrap">
+          <img src="08-olm-photo-rob-chopowick.jpg" alt="Rob Chopowick, Principal Consultant at OLM Consulting Ltd." />
+        </div>
+        <div class="about-content">
+          <span class="section-label">Principal Consultant</span>
+          <h3>Rob Chopowick</h3>
+          <div class="about-role">Founder &amp; Principal Consultant, OLM Consulting Ltd. • Ajax, Ontario</div>
+          <p>
+            Over 20 years co-owning and managing a national technical field services company, Rob redesigned the structure and built the operating systems that scaled the business to 5X its workforce and 10X its annual revenue.
+          </p>
+          <p>
+            Through OLM Consulting Ltd., Rob works directly with business owners, operations managers, and leadership teams to fix structural bottlenecks, clarify frontline decision rights, and implement practical, human-supervised AI workflows without hype or unnecessary complexity.
+          </p>
+
+          <div class="mission-box" aria-label="OLM Consulting mission">
+            <h4>Our Mission</h4>
+            <p>We help ambitious, hardworking business owners build a company that doesn't depend on them for every decision, giving them clear plans, practical tools, and simple systems to grow their business, develop their people, and leave their community better than they found it.</p>
+            <p class="mission-tagline">Build a stronger business. Grow your people. Leave a lasting legacy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">OLM Consulting Ltd.</div>
+          <div class="footer-tagline">It’s Not Your People. It’s Your Structure.</div>
+        </div>
+        <div class="footer-contact">
+          <p>Ajax, Ontario, Canada</p>
+          <p>Email: <a href="mailto:rob@olmconsulting.ca">rob@olmconsulting.ca</a></p>
+          <p>Web: <a href="https://olmconsulting.ca">olmconsulting.ca</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 OLM Consulting Ltd. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "olm_gain_diagnostic_v3";
+
+    const ROLE_OPTIONS_BY_CATEGORY = {
+      "Small / Micro Business": [
+        "Owner (Passive)",
+        "Owner (Active in Business)",
+        "Executive",
+        "General Manager",
+        "Senior Manager",
+        "Manager",
+        "Supervisor",
+        "Senior Employee",
+        "Employee",
+        "Jr. Employee"
+      ],
+      "Medium / Large Business": [
+        "Director (Board of Directors)",
+        "C-Suite / Partner",
+        "Senior Executive",
+        "Senior Manager",
+        "Manager",
+        "Supervisor",
+        "Senior Employee",
+        "Employee",
+        "Jr. Employee"
+      ]
+    };
+
+    const DIAGNOSTIC_THEMES = [
+      {
+        id: "waiting",
+        name: "Waiting and Delays",
+        weight: 1.00,
+        action: "Map dispatch-to-field handoffs and add pre-job parts/access verification plus a 2:00 PM schedule cutoff rule (GAIN Step G & A).",
+        rule: "WHEN a non-emergency call comes in after 2:00 PM on a full board, WE book it into tomorrow's protected slot, SO THAT today's jobs get finished and closed out without evening paperwork.",
+        questions: [
+          { num: 1, code: "W1", text: "The day runs longer than planned even when it starts on time.", quick: true },
+          { num: 2, code: "W2", text: "Paperwork for the day's jobs gets finished after the scheduled workday ends.", quick: false },
+          { num: 3, code: "W3", text: "Jobs planned for one day carry over to the next because there isn't enough time.", quick: false },
+          { num: 4, code: "W4", text: "On arrival work can't start right away because of site access or readiness issues.", quick: false },
+          { num: 5, code: "W5", text: "Parts, tools or materials are missing or late, disrupting the planned work.", quick: true },
+          { num: 6, code: "W6", text: "Job details or site information are missing or wrong when the work starts.", quick: true },
+          { num: 7, code: "W7", text: "Travel between jobs takes longer than the schedule allows.", quick: false },
+          { num: 8, code: "W8", text: "A finished job waits on a sign-off, test result or customer before it can be closed out.", quick: false }
+        ]
+      },
+      {
+        id: "scope",
+        name: "Scope and Variability",
+        weight: 0.75,
+        action: "Set written on-site scope change thresholds and require customer sign-off before extra work starts (GAIN Step A).",
+        rule: "WHEN a client asks for extra work on site beyond the quoted scope, WE confirm the added cost and get a signed work order within written limits before starting, SO THAT commitments are kept and margins are protected.",
+        questions: [
+          { num: 9, code: "S1", text: "Jobs expected to be routine turn out to be more complex than planned.", quick: true },
+          { num: 10, code: "S2", text: "The work grows after arriving on site, needing extra time or effort.", quick: true },
+          { num: 11, code: "S3", text: "Customers ask for extra work that wasn't in the original plan or quote.", quick: true },
+          { num: 12, code: "S4", text: "Quoted labour hours fall short of what the job actually takes to complete.", quick: false },
+          { num: 13, code: "S5", text: "Routine maintenance uncovers problems that add time.", quick: false },
+          { num: 14, code: "S6", text: "Extra work gets done before the added cost is approved in writing.", quick: false },
+          { num: 15, code: "S7", text: "The quote or work order doesn't match what is actually found on site.", quick: false },
+          { num: 16, code: "S8", text: "The same type of job takes very different amounts of time from one visit to the next.", quick: false }
+        ]
+      },
+      {
+        id: "decisions",
+        name: "Decisions and Escalation",
+        weight: 1.25,
+        action: "Replace verbal owner approvals with a written Frontline Decision Rights Matrix, including a $350 per-work-order lead-tech parts limit (GAIN Step A).",
+        rule: "WHEN a repair needs an unplanned replacement part costing $350 or less, WE authorize the lead technician to buy it immediately and attach the receipt to the work order, SO THAT work moves forward without calling the owner.",
+        questions: [
+          { num: 17, code: "D1", text: "Frontline staff aren't sure whether they have the spending or scope authority to decide on site.", quick: true },
+          { num: 18, code: "D2", text: "Supervisors get called during the day to resolve issues in the field.", quick: false },
+          { num: 19, code: "D3", text: "The owner or senior leaders get pulled into day-to-day decisions.", quick: true },
+          { num: 20, code: "D4", text: "It isn't clear who decides what, which causes delays or confusion.", quick: false },
+          { num: 21, code: "D5", text: "Frontline staff escalate schedule or customer trade-offs they could have decided, because guidelines are unclear.", quick: true },
+          { num: 22, code: "D6", text: "Work stops while someone waits for approval on a purchase or a price.", quick: false },
+          { num: 23, code: "D7", text: "Two people give different answers to the same question.", quick: false },
+          { num: 24, code: "D8", text: "Decisions made in the field are later reversed by the office or the owner.", quick: false }
+        ]
+      },
+      {
+        id: "absorption",
+        name: "Human Absorption",
+        weight: 1.15,
+        action: "Assign single-point workflow ownership and shift repetitive job closeout summaries to a Keystone-grounded AI assistant with human sign-off (GAIN Step A & I).",
+        rule: "WHEN field notes arrive at closeout, WE route them through one standard job file and a Keystone-grounded AI assistant for human review, SO THAT one hero does not stay up late fixing handoffs.",
+        questions: [
+          { num: 25, code: "H1", text: "Frontline staff skip or shorten breaks to stay on schedule.", quick: true },
+          { num: 26, code: "H2", text: "The same few people take on extra work to keep things running.", quick: true },
+          { num: 27, code: "H3", text: "Certain jobs or sites are quietly avoided because they are known to be difficult.", quick: false },
+          { num: 28, code: "H4", text: "Frontline staff rush or take shortcuts to keep up with the schedule.", quick: false },
+          { num: 29, code: "H5", text: "Workload is uneven, so some staff are always busier than others.", quick: false },
+          { num: 30, code: "H6", text: "Someone stays late or works on a day off to fix a problem that started earlier.", quick: true },
+          { num: 31, code: "H7", text: "Work only turns out right because one experienced person catches the problems.", quick: false },
+          { num: 32, code: "H8", text: "Calls, texts or emails about work reach field staff or coordinators after hours.", quick: false }
+        ]
+      },
+      {
+        id: "profit",
+        name: "Profit and Outcome Impact",
+        weight: 1.25,
+        action: "Track the 5 Monday Operational Scorecard metrics every week (Billable >= 80%, Callbacks <= 2%, Quotes <= 24h, Invoicing <= 2d, Escalations 0–2) with Red review triggers (GAIN Step N).",
+        rule: "WHEN any weekly scorecard indicator enters the Red zone, WE pause pushing extra volume and fix the root handoff or rule cause first, SO THAT margin leaks stop before month-end.",
+        questions: [
+          { num: 33, code: "P1", text: "Unexpected complications cut the profit on certain types of work.", quick: true },
+          { num: 34, code: "P2", text: "Overruns on low-margin work force you to delay or turn down higher-margin billable jobs.", quick: false },
+          { num: 35, code: "P3", text: "Finished jobs require an unbilled return visit (callback) to fix an issue not resolved the first time.", quick: true },
+          { num: 36, code: "P4", text: "Unplanned work pushes aside higher-priority or higher-margin work.", quick: false },
+          { num: 37, code: "P5", text: "Problem jobs or chronic trouble sites eat up a large share of technician time.", quick: false },
+          { num: 38, code: "P6", text: "Time or materials used on a job don't make it onto the invoice.", quick: true },
+          { num: 39, code: "P7", text: "Finished work waits days before it is invoiced.", quick: false },
+          { num: 40, code: "P8", text: "A job runs over its quote and the company absorbs the difference.", quick: false }
+        ]
+      }
+    ];
+
+    const WORKFLOW_OPTIONS = [
+      { code: "Q", label: "Quoting and estimating" },
+      { code: "S", label: "Scheduling and dispatch" },
+      { code: "F", label: "Field work and closeout" },
+      { code: "P", label: "Parts and purchasing" },
+      { code: "B", label: "Billing and collections" },
+      { code: "H", label: "Hiring and onboarding" },
+      { code: "O", label: "Other" }
+    ];
+
+    let currentTrack = "quick";
+    let onlyRemainingMode = false;
+    let submissionUuid = "";
+    const savedAnswers = {};
+    const savedWorkflows = {};
+
+    function generateUuid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "olm-" + Date.now().toString(36) + "-" + Math.random().toString(36).substring(2, 10);
+    }
+
+    function populateRoleDropdown(category, selectedRole) {
+      const roleSel = document.getElementById("ctx-role-level");
+      roleSel.innerHTML = "";
+      if (!category || !ROLE_OPTIONS_BY_CATEGORY[category]) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Select business category first...";
+        roleSel.appendChild(opt);
+        return;
+      }
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Select your role...";
+      roleSel.appendChild(placeholder);
+
+      ROLE_OPTIONS_BY_CATEGORY[category].forEach(function (rLabel) {
+        const opt = document.createElement("option");
+        opt.value = rLabel;
+        opt.textContent = rLabel;
+        if (selectedRole === rLabel) opt.selected = true;
+        roleSel.appendChild(opt);
+      });
+    }
+
+    function handleBizCategoryChange() {
+      const cat = document.getElementById("ctx-biz-category").value;
+      populateRoleDropdown(cat, "");
+      saveSandboxState();
+    }
+
+    function applyDefaults() {
+      currentTrack = "quick";
+      onlyRemainingMode = false;
+      submissionUuid = generateUuid();
+      DIAGNOSTIC_THEMES.forEach(function (t) {
+        t.questions.forEach(function (q) {
+          savedAnswers[q.num] = null;
+          savedWorkflows[q.num] = "";
+        });
+      });
+    }
+
+    function saveSandboxState(reportGenerated) {
+      try {
+        if (!submissionUuid) submissionUuid = generateUuid();
+        const state = {
+          submissionUuid: submissionUuid,
+          track: currentTrack,
+          onlyRemaining: onlyRemainingMode,
+          bizCategory: document.getElementById("ctx-biz-category").value,
+          roleLevel: document.getElementById("ctx-role-level").value,
+          yearsCompany: document.getElementById("ctx-years-company").value,
+          yearsRole: document.getElementById("ctx-years-role").value,
+          answers: savedAnswers,
+          workflows: savedWorkflows,
+          quickWf: document.getElementById("quick-primary-wf").value,
+          hours: document.getElementById("ctx-hours").value,
+          rate: document.getElementById("ctx-rate").value,
+          firstName: reportGenerated ? "" : document.getElementById("diag-first-name").value,
+          lastName: reportGenerated ? "" : document.getElementById("diag-last-name").value,
+          email: reportGenerated ? "" : document.getElementById("diag-email").value,
+          company: reportGenerated ? "" : document.getElementById("diag-company").value,
+          reportGenerated: Boolean(reportGenerated),
+          updatedAt: new Date().toLocaleTimeString("en-CA", { hour: "2-digit", minute: "2-digit" })
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("sandbox-status-text").textContent =
+          "Saved in this browser at " + state.updatedAt + ". Come back anytime on this device to finish.";
+      } catch (e) {}
+    }
+
+    function loadSandboxState() {
+      applyDefaults();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const state = JSON.parse(raw);
+        if (state.submissionUuid) submissionUuid = state.submissionUuid;
+        if (state.track) currentTrack = state.track;
+        if (typeof state.onlyRemaining === "boolean") onlyRemainingMode = state.onlyRemaining;
+        if (state.bizCategory) {
+          document.getElementById("ctx-biz-category").value = state.bizCategory;
+          populateRoleDropdown(state.bizCategory, state.roleLevel || "");
+        }
+        if (state.yearsCompany) document.getElementById("ctx-years-company").value = state.yearsCompany;
+        if (state.yearsRole) document.getElementById("ctx-years-role").value = state.yearsRole;
+        if (state.answers) {
+          Object.keys(state.answers).forEach(function (k) { savedAnswers[k] = state.answers[k]; });
+        }
+        if (state.workflows) {
+          Object.keys(state.workflows).forEach(function (k) { savedWorkflows[k] = state.workflows[k]; });
+        }
+        if (state.quickWf) document.getElementById("quick-primary-wf").value = state.quickWf;
+        if (state.hours) document.getElementById("ctx-hours").value = state.hours;
+        if (state.rate) document.getElementById("ctx-rate").value = state.rate;
+        if (state.firstName) document.getElementById("diag-first-name").value = state.firstName;
+        if (state.lastName) document.getElementById("diag-last-name").value = state.lastName;
+        if (state.email) document.getElementById("diag-email").value = state.email;
+        if (state.company) document.getElementById("diag-company").value = state.company;
+        document.getElementById("sandbox-status-text").textContent =
+          "Welcome back. Your saved answers from this device are restored.";
+        return Boolean(state.reportGenerated);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetLocalSandbox() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      applyDefaults();
+      document.getElementById("ctx-biz-category").value = "";
+      populateRoleDropdown("", "");
+      document.getElementById("ctx-years-company").value = "";
+      document.getElementById("ctx-years-role").value = "";
+      document.getElementById("quick-primary-wf").value = "";
+      document.getElementById("ctx-hours").value = "";
+      document.getElementById("ctx-rate").value = "";
+      document.getElementById("diag-first-name").value = "";
+      document.getElementById("diag-last-name").value = "";
+      document.getElementById("diag-email").value = "";
+      document.getElementById("diag-company").value = "";
+      document.getElementById("report-output").style.display = "none";
+      document.getElementById("btn-track-quick").classList.add("active");
+      document.getElementById("btn-track-full").classList.remove("active");
+      renderDiagnosticQuestions();
+      document.getElementById("sandbox-status-text").textContent =
+        "Saved answers cleared from this browser.";
+    }
+
+    function renderDiagnosticQuestions() {
+      const container = document.getElementById("diag-questions-container");
+      const isQuick = currentTrack === "quick";
+      const html = [];
+
+      html.push('<div style="background:var(--navy); color:#FFFFFF; padding:12px 18px; border-radius:6px; margin-bottom:20px; border-left:4px solid var(--gold); font-size:0.93rem;">');
+      html.push('<strong>Question Stem:</strong> &ldquo;During your time in your current role (up to the last three months), when this situation comes up in your business, how often does it happen?&rdquo;');
+      if (!isQuick && onlyRemainingMode) {
+        html.push('<div style="margin-top:6px; font-size:0.84rem; color:var(--gold-light);">Showing only the remaining 25 questions (5 per section). Your 15 Quick Pulse answers are locked in and included in your /32 section scores. <button type="button" onclick="toggleShowAll40()" style="background:none; border:none; color:#FFFFFF; text-decoration:underline; cursor:pointer; font-weight:700; margin-left:6px;">Show all 40 questions</button></div>');
+      } else if (!isQuick) {
+        const quickDone = DIAGNOSTIC_THEMES.every(function (t) {
+          return t.questions.filter(function (q) { return q.quick; }).every(function (q) { return savedAnswers[q.num] !== null && savedAnswers[q.num] !== undefined; });
+        });
+        if (quickDone) {
+          html.push('<div style="margin-top:6px; font-size:0.84rem; color:var(--gold-light);">All 15 Quick Pulse questions are already answered. <button type="button" onclick="toggleShowAll40()" style="background:none; border:none; color:#FFFFFF; text-decoration:underline; cursor:pointer; font-weight:700; margin-left:6px;">Hide completed 15 and show only remaining 25</button></div>');
+        }
+      }
+      html.push('</div>');
+
+      DIAGNOSTIC_THEMES.forEach(function (theme, idx) {
+        let qs = isQuick
+          ? theme.questions.filter(function (q) { return q.quick; })
+          : (onlyRemainingMode ? theme.questions.filter(function (q) { return !q.quick; }) : theme.questions);
+
+        html.push('<div class="theme-block">');
+        html.push('<div class="theme-block-header">');
+        html.push('<h3>Theme ' + (idx + 1) + ': ' + theme.name + '</h3>');
+        html.push('<span>' + (isQuick ? '3 Core Indicators (Normalized to /32)' : (onlyRemainingMode ? '5 Remaining Items (+ 3 Quick Pulse = /32)' : '8 Statements (0–4 pts each = /32)')) + '</span>');
+        html.push('</div>');
+
+        qs.forEach(function (q) {
+          const val = savedAnswers[q.num];
+          const wf = savedWorkflows[q.num];
+          const isUnanswered = val === null || val === undefined || val === "";
+          html.push('<div class="q-row ' + (isQuick ? 'quick-only' : '') + '">');
+          html.push('<div class="q-text"><strong>' + q.code + '.</strong> ' + q.text + '</div>');
+          html.push('<div><select class="diag-select' + (isUnanswered ? ' unanswered' : '') + '" data-qnum="' + q.num + '" onchange="handleScoreChange(this)">');
+          html.push('<option value=""' + (isUnanswered ? ' selected' : '') + '>How often?</option>');
+          [
+            { v: "0", l: "0: Rarely or never (<5%)" },
+            { v: "1", l: "1: Occasionally (10–20%)" },
+            { v: "2", l: "2: Sometimes (25–40%)" },
+            { v: "3", l: "3: Often (50–65%)" },
+            { v: "4", l: "4: Almost always (75%+)" },
+            { v: "NA", l: "N/A: Not visible in my role" }
+          ].forEach(function (opt) {
+            html.push('<option value="' + opt.v + '"' + (String(val) === opt.v ? ' selected' : '') + '>' + opt.l + '</option>');
+          });
+          html.push('</select></div>');
+
+          if (!isQuick) {
+            const numVal = (val !== null && val !== "NA" && val !== "") ? parseInt(val, 10) : -1;
+            const isHigh = numVal >= 3;
+            html.push('<div><select class="wf-select ' + (isHigh ? 'highlight-wf' : '') + '" data-qnum="' + q.num + '" onchange="handleWfChange(this)" title="Workflow where this happens most">');
+            html.push('<option value=""' + (!wf ? ' selected' : '') + '>Where does it happen?</option>');
+            WORKFLOW_OPTIONS.forEach(function (w) {
+              html.push('<option value="' + w.code + '"' + (wf === w.code ? ' selected' : '') + '>' + w.label + '</option>');
+            });
+            html.push('</select></div>');
+          }
+          html.push('</div>');
+        });
+        html.push('</div>');
+      });
+
+      container.innerHTML = html.join("");
+      document.getElementById("quick-wf-wrap").style.display = isQuick ? "block" : "none";
+      document.getElementById("context-desc").textContent = isQuick
+        ? "Select your primary bottleneck workflow, and optionally enter weekly hours lost to estimate annual capacity impact (52-week basis)."
+        : "In Broader Diagnostic mode, workflow hotspots are tallied automatically from your Often (3) and Almost Always (4) answers above. Optionally add hours lost per week below.";
+    }
+
+    function toggleShowAll40() {
+      onlyRemainingMode = !onlyRemainingMode;
+      renderDiagnosticQuestions();
+      saveSandboxState();
+    }
+
+    function handleScoreChange(el) {
+      const qnum = parseInt(el.getAttribute("data-qnum"), 10);
+      const rawVal = el.value;
+      const val = rawVal === "" ? null : (rawVal === "NA" ? "NA" : parseInt(rawVal, 10));
+      savedAnswers[qnum] = val;
+      el.classList.toggle("unanswered", val === null);
+      if (currentTrack === "full") {
+        const wfEl = document.querySelector('.wf-select[data-qnum="' + qnum + '"]');
+        if (wfEl) {
+          if (typeof val === "number" && val >= 3) wfEl.classList.add("highlight-wf");
+          else wfEl.classList.remove("highlight-wf");
+        }
+      }
+      saveSandboxState();
+    }
+
+    function handleWfChange(el) {
+      const qnum = parseInt(el.getAttribute("data-qnum"), 10);
+      savedWorkflows[qnum] = el.value;
+      saveSandboxState();
+    }
+
+    function setDiagnosticTrack(track) {
+      currentTrack = track;
+      if (track === "quick") onlyRemainingMode = false;
+      document.getElementById("btn-track-quick").classList.toggle("active", track === "quick");
+      document.getElementById("btn-track-full").classList.toggle("active", track === "full");
+      renderDiagnosticQuestions();
+      saveSandboxState();
+    }
+
+    function upgradeToBroaderDiagnostic() {
+      currentTrack = "full";
+      onlyRemainingMode = true;
+      document.getElementById("btn-track-quick").classList.remove("active");
+      document.getElementById("btn-track-full").classList.add("active");
+      renderDiagnosticQuestions();
+      saveSandboxState();
+      document.getElementById("diagnostic").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function buildVantageGuidance(bizCategory, roleLevel, yearsCompany, yearsRole) {
+      const governanceRoles = ["Owner (Passive)", "Director (Board of Directors)"];
+      const execRoles = ["Owner (Active in Business)", "Executive", "General Manager", "C-Suite / Partner", "Senior Executive"];
+      const midRoles = ["Senior Manager", "Manager", "Supervisor"];
+
+      let tierLabel = "Frontline Execution Vantage";
+      let blindSpotTip = "From a frontline seat, you feel schedule friction, unclear limits, and after-hours spillovers directly, while billing and job-margin leakage may be less visible. Comparing your scores with a Manager or Owner highlights where frontline bottlenecks are hidden from leadership.";
+
+      if (governanceRoles.indexOf(roleLevel) !== -1) {
+        tierLabel = "Governance / Non-Operating Vantage";
+        blindSpotTip = "Because you sit in a non-operating governance role (" + roleLevel + "), day-to-day dispatch and field friction may fall outside your direct line of sight. Have an active General Manager or Operations Lead also complete this diagnostic so you can compare governance expectations against operational reality.";
+      } else if (execRoles.indexOf(roleLevel) !== -1) {
+        tierLabel = "Executive / Owner-Operator Vantage (" + bizCategory + ")";
+        blindSpotTip = "From the executive chair, escalations and margin leakage are highly visible, while strong workplace heroes often hide Human Absorption (skipped breaks, late rework, one veteran catching errors). Have a Supervisor and Lead Technician take this diagnostic and compare Human Absorption scores.";
+      } else if (midRoles.indexOf(roleLevel) !== -1) {
+        tierLabel = "Operational Management Vantage (" + bizCategory + ")";
+        blindSpotTip = "From a management or supervisory seat, you sit right at the office-to-field handoff boundary, making your scores especially diagnostic for Decisions & Escalation and Waiting & Delays.";
+      }
+
+      let tenureNote = "";
+      if (yearsCompany === "Less than 6 months" || yearsRole === "Less than 6 months") {
+        tenureNote = " Because you have under 6 months in your current role, high Decisions & Escalation scores often point to missing written onboarding rules (the Keystone) rather than team capability.";
+      } else if (yearsCompany === "5 to 10 years" || yearsCompany === "10+ years") {
+        tenureNote = " With 5+ years at the company, watch for tribal knowledge: rules that feel obvious to you may be unwritten traps for newer staff.";
+      }
+
+      return "<strong>" + tierLabel + " (" + roleLevel + " • " + yearsCompany + " at company, " + yearsRole + " in role):</strong> " + blindSpotTip + tenureNote;
+    }
+
+    function buildAndRenderReport(fName, lName, email, company) {
+      const isQuick = currentTrack === "quick";
+      const bizCategory = document.getElementById("ctx-biz-category").value;
+      const roleLevel = document.getElementById("ctx-role-level").value;
+      const yearsCompany = document.getElementById("ctx-years-company").value;
+      const yearsRole = document.getElementById("ctx-years-role").value;
+
+      let weightedSum = 0;
+      let validWeightSum = 0;
+      let topThemeObj = DIAGNOSTIC_THEMES[0];
+      let topWeightedImpact = -1;
+      let topDisplayScore = "0";
+      const rowsHtml = [];
+      const scoreSummary = [];
+      const wfCounts = { Q: 0, S: 0, F: 0, P: 0, B: 0, H: 0, O: 0 };
+
+      DIAGNOSTIC_THEMES.forEach(function (theme) {
+        const targetQs = isQuick ? theme.questions.filter(function (q) { return q.quick; }) : theme.questions;
+        const minRequired = isQuick ? 2 : 5;
+        let sumValid = 0;
+        let countValid = 0;
+
+        targetQs.forEach(function (q) {
+          const v = savedAnswers[q.num];
+          if (typeof v === "number") {
+            sumValid += v;
+            countValid += 1;
+            if (!isQuick && v >= 3 && savedWorkflows[q.num]) {
+              const code = savedWorkflows[q.num];
+              wfCounts[code] = (wfCounts[code] || 0) + 1;
+            }
+          }
+        });
+
+        const hasSufficientVisibility = countValid >= minRequired;
+        let themeScore = 0;
+        let displayThemeScore = "N/A";
+        let bandLabel = "Insufficient Visibility (<" + minRequired + "/" + targetQs.length + " visible)";
+        let badgeClass = "band-yellow";
+
+        if (hasSufficientVisibility) {
+          themeScore = Math.round(((sumValid / countValid) * 8) * 10) / 10;
+          const isExactInt = Math.abs(themeScore - Math.round(themeScore)) < 0.05;
+          displayThemeScore = isExactInt ? String(Math.round(themeScore)) : themeScore.toFixed(1);
+
+          const weightedContribution = themeScore * theme.weight;
+          weightedSum += weightedContribution;
+          validWeightSum += theme.weight;
+
+          if (weightedContribution > topWeightedImpact) {
+            topWeightedImpact = weightedContribution;
+            topThemeObj = theme;
+            topDisplayScore = displayThemeScore;
+          }
+
+          if (themeScore >= 20) {
+            bandLabel = "Priority (20–32)";
+            badgeClass = "band-red";
+          } else if (themeScore >= 12) {
+            bandLabel = "Watch (12–19)";
+            badgeClass = "band-yellow";
+          } else {
+            bandLabel = "Under control (0–11)";
+            badgeClass = "band-green";
+          }
+        }
+
+        const naCount = targetQs.length - countValid;
+        const naTag = naCount > 0 ? "<div style='font-size:0.76rem; color:var(--muted);'>" + countValid + "/" + targetQs.length + " items rated (" + naCount + " N/A)</div>" : "";
+        scoreSummary.push(theme.name + ": " + displayThemeScore + "/32");
+
+        rowsHtml.push(
+          "<tr>" +
+            "<td><strong>" + theme.name + "</strong><div style='font-size:0.78rem; color:var(--muted);'>Impact Weight: " + theme.weight.toFixed(2) + "x</div>" + naTag + "</td>" +
+            "<td><strong>" + displayThemeScore + "</strong>" + (hasSufficientVisibility ? " / 32" : "") + "</td>" +
+            '<td><span class="badge-band ' + badgeClass + '">' + bandLabel + "</span></td>" +
+            "<td>" + (hasSufficientVisibility ? theme.action : "Have an active operations manager or lead technician complete this section to capture frontline visibility.") + "</td>" +
+          "</tr>"
+        );
+      });
+
+      const overallTotal = validWeightSum > 0 ? Math.round(weightedSum / (validWeightSum * 0.32)) : 0;
+
+      let primaryWorkflowName = document.getElementById("quick-primary-wf").value;
+      let wfBreakdownHtml = "";
+      if (!isQuick) {
+        let maxCode = "F";
+        let maxCount = -1;
+        const wfLabels = {
+          Q: "Quoting and estimating",
+          S: "Scheduling and dispatch",
+          F: "Field work and closeout",
+          P: "Parts and purchasing",
+          B: "Billing and collections",
+          H: "Hiring and onboarding",
+          O: "Other"
+        };
+        const activeChips = [];
+        Object.keys(wfCounts).forEach(function (code) {
+          if (wfCounts[code] > maxCount) {
+            maxCount = wfCounts[code];
+            maxCode = code;
+          }
+          if (wfCounts[code] > 0) {
+            activeChips.push("<strong>" + wfLabels[code] + ":</strong> " + wfCounts[code] + " often/almost-always symptoms");
+          }
+        });
+        primaryWorkflowName = maxCount > 0 ? wfLabels[maxCode] : "";
+        wfBreakdownHtml = activeChips.length > 0
+          ? "<strong>Workflow Hotspot Tally (Often / Almost Always Items):</strong> " + activeChips.join(" &nbsp;•&nbsp; ")
+          : "<strong>Workflow Hotspot Tally:</strong> No Often or Almost Always items were tagged with a workflow.";
+      }
+
+      const hrs = parseFloat(document.getElementById("ctx-hours").value || "0");
+      const rate = parseFloat(document.getElementById("ctx-rate").value || "0");
+      let costDisplay = "Not entered";
+      if (hrs > 0 && rate > 0) {
+        const annualCost = Math.round(hrs * rate * 52);
+        costDisplay = "$" + annualCost.toLocaleString("en-CA") + " CAD / yr";
+      }
+
+      document.getElementById("report-title").textContent =
+        "Structural Gap Diagnostic Report" + (company ? ": " + company : "");
+      document.getElementById("report-meta").textContent =
+        "Prepared for " + fName + " " + lName + " (" + email + ") • " + roleLevel + " (" + bizCategory + ") • Generated " + new Date().toLocaleDateString("en-CA");
+
+      const vantageBox = document.getElementById("report-vantage-callout");
+      vantageBox.innerHTML = buildVantageGuidance(bizCategory, roleLevel, yearsCompany, yearsRole);
+      vantageBox.style.display = "block";
+
+      const confBadge = document.getElementById("report-confidence-badge");
+      const upgradeBtn = document.getElementById("btn-upgrade-track");
+      if (isQuick) {
+        confBadge.textContent = "Assessment Scope: 15-Item Quick Pulse (Directional Screening Read)";
+        confBadge.className = "confidence-pill conf-low";
+        upgradeBtn.style.display = "inline-block";
+      } else {
+        confBadge.textContent = "Assessment Scope: Full 40-Item GAIN Diagnostic + Workflow Audit";
+        confBadge.className = "confidence-pill conf-high";
+        upgradeBtn.style.display = "none";
+      }
+
+      document.getElementById("report-score-text").textContent = overallTotal + " / 100";
+      document.getElementById("report-hotspot-text").textContent = topThemeObj.name + " (" + topDisplayScore + "/32)" + (primaryWorkflowName ? " in " + primaryWorkflowName : "");
+      document.getElementById("report-cost-text").textContent = costDisplay;
+      document.getElementById("report-table-body").innerHTML = rowsHtml.join("");
+      document.getElementById("report-wf-breakdown").innerHTML = wfBreakdownHtml;
+
+      document.getElementById("report-rule-card").innerHTML =
+        "<h4>Starter Structural Rule for Your #1 Priority (" + topThemeObj.name + ")</h4>" +
+        "<p>" + topThemeObj.rule + "</p>" +
+        '<p style="font-size:0.86rem; color:var(--muted); margin-top:8px;"><strong>How to use these results:</strong> This diagnostic is a preliminary, research-informed operational assessment designed to surface structural patterns. Corroborate priority themes through workflow observation and your Two-Week Rescue Log before making major policy changes. Want a second opinion on your scores or want to compare Owner, Manager, and Lead Tech scores side by side? Email <a href="mailto:rob@olmconsulting.ca" style="color:var(--navy); font-weight:700;">rob@olmconsulting.ca</a> for a free 20-minute score review.</p>';
+
+      document.getElementById("report-output").style.display = "block";
+
+      const itemScoresMap = {};
+      DIAGNOSTIC_THEMES.forEach(function (t) {
+        t.questions.forEach(function (q) {
+          const val = savedAnswers[q.num];
+          itemScoresMap[q.code] = (val === null || val === undefined) ? "" : val;
+        });
+      });
+
+      return {
+        submissionUuid: submissionUuid,
+        isQuick: isQuick,
+        bizCategory: bizCategory,
+        roleLevel: roleLevel,
+        yearsCompany: yearsCompany,
+        yearsRole: yearsRole,
+        overallTotal: overallTotal,
+        topThemeName: topThemeObj.name,
+        primaryWorkflowName: primaryWorkflowName,
+        costDisplay: costDisplay,
+        scoreSummary: scoreSummary,
+        itemScoresMap: itemScoresMap
+      };
+    }
+
+    const hadPriorReport = loadSandboxState();
+    document.getElementById("btn-track-quick").classList.toggle("active", currentTrack === "quick");
+    document.getElementById("btn-track-full").classList.toggle("active", currentTrack === "full");
+    renderDiagnosticQuestions();
+
+    if (hadPriorReport) {
+      const fName = document.getElementById("diag-first-name").value.trim();
+      const lName = document.getElementById("diag-last-name").value.trim();
+      const email = document.getElementById("diag-email").value.trim();
+      const company = document.getElementById("diag-company").value.trim();
+      const bizCat = document.getElementById("ctx-biz-category").value;
+      const roleLvl = document.getElementById("ctx-role-level").value;
+      if (fName && lName && email && bizCat && roleLvl) {
+        buildAndRenderReport(fName, lName, email, company);
+      }
+    }
+
+    (function () {
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHaY0t44Wc6tnoFw4blcuiGNMGJOwHwFuypJX0xi63zMkC4e9rPh6SMjsIUpER3pca0w/exec";
+      const OFFER_DESCRIPTION = "PDF - Whitepaper - Every Business Has a Keystone: The GAIN Method for Technical Service Firms (v2.8)";
+      const ORIGINAL_OFFER_DATE = "2026-12-04";
+      const LEAD_SOURCE = "Website";
+      const pdfUrl = "10-olm-whitepaper-gain-method-v2.8-20261204.pdf";
+
+      const emailPattern = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+      const blockedDomains = new Set([
+        "example.com", "example.org", "example.net", "test.com", "invalid.com",
+        "mailinator.com", "guerrillamail.com", "tempmail.com", "10minutemail.com",
+        "throwawaymail.com", "yopmail.com", "fakeinbox.com", "trashmail.com"
+      ]);
+
+      function countUnanswered() {
+        let missing = 0;
+        DIAGNOSTIC_THEMES.forEach(function (t) {
+          t.questions.forEach(function (q) {
+            if ((currentTrack === "full" || q.quick) && (savedAnswers[q.num] === null || savedAnswers[q.num] === undefined || savedAnswers[q.num] === "")) missing++;
+          });
+        });
+        return missing;
+      }
+
+      function isValidEmail(rawValue) {
+        const value = rawValue.trim().toLowerCase();
+        if (!value || value.length > 254 || !emailPattern.test(value)) return false;
+        const parts = value.split("@");
+        if (parts.length !== 2) return false;
+        const tld = parts[1].split(".").pop();
+        if (parts[0].length > 64 || !tld || tld.length < 2) return false;
+        return !blockedDomains.has(parts[1]);
+      }
+
+      function postToGoogleSheet(payload) {
+        if (!APPS_SCRIPT_URL) return Promise.resolve();
+        return fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      }
+
+      const form = document.getElementById("whitepaper-form");
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const firstNameInput = document.getElementById("lead-first-name");
+          const lastNameInput = document.getElementById("lead-last-name");
+          const emailInput = document.getElementById("lead-email");
+          const companyInput = document.getElementById("lead-company");
+          const roleInput = document.getElementById("lead-role");
+          const firstNameError = document.getElementById("first-name-error");
+          const lastNameError = document.getElementById("last-name-error");
+          const emailError = document.getElementById("email-error");
+          const statusBox = document.getElementById("form-status");
+          const submitBtn = form.querySelector("button[type='submit']");
+
+          let valid = true;
+          if (!firstNameInput.value.trim()) { firstNameInput.classList.add("input-invalid"); firstNameError.style.display = "block"; valid = false; }
+          else { firstNameInput.classList.remove("input-invalid"); firstNameError.style.display = "none"; }
+          if (!lastNameInput.value.trim()) { lastNameInput.classList.add("input-invalid"); lastNameError.style.display = "block"; valid = false; }
+          else { lastNameInput.classList.remove("input-invalid"); lastNameError.style.display = "none"; }
+          if (!isValidEmail(emailInput.value)) { emailInput.classList.add("input-invalid"); emailError.style.display = "block"; valid = false; }
+          else { emailInput.classList.remove("input-invalid"); emailError.style.display = "none"; }
+          if (!valid) return;
+
+          const nowIso = new Date().toISOString();
+          const wpOptInEl = document.getElementById("wp-casl-optin");
+          const wpOptIn = wpOptInEl ? wpOptInEl.checked : false;
+          const wpConsentText = "Yes, send me occasional practical notes and updates from OLM Consulting Ltd. (Ajax, Ontario). You can unsubscribe at any time.";
+          const payload = {
+            recordType: "whitepaper_lead",
+            firstName: firstNameInput.value.trim(),
+            lastName: lastNameInput.value.trim(),
+            email: emailInput.value.trim().toLowerCase(),
+            company: companyInput ? companyInput.value.trim() : "",
+            titleRole: roleInput ? roleInput.value.trim() : "",
+            source: LEAD_SOURCE,
+            offerDescription: OFFER_DESCRIPTION,
+            originalOfferDate: ORIGINAL_OFFER_DATE,
+            requestedDate: nowIso,
+            marketingOptIn: wpOptIn,
+            consentWording: wpOptIn ? wpConsentText : "",
+            consentTimestamp: wpOptIn ? nowIso : "",
+            status: "New",
+            notes: ""
+          };
+
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
+          postToGoogleSheet(payload).finally(function () {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send & Unlock Whitepaper PDF"; }
+            statusBox.innerHTML =
+              "Thank you, " + payload.firstName +
+              "! Your request is recorded for <strong>" + payload.email +
+              '</strong>. <a href="' + pdfUrl + '" target="_blank" rel="noopener">Open Whitepaper PDF</a>.';
+            statusBox.style.display = "block";
+            window.open(pdfUrl, "_blank", "noopener");
+          });
+        });
+      }
+
+      const diagForm = document.getElementById("diagnostic-form");
+      if (diagForm) {
+        diagForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const bizCategory = document.getElementById("ctx-biz-category").value;
+          const roleLevel = document.getElementById("ctx-role-level").value;
+          const yearsCompany = document.getElementById("ctx-years-company").value;
+          const yearsRole = document.getElementById("ctx-years-role").value;
+          const fName = document.getElementById("diag-first-name").value.trim();
+          const lName = document.getElementById("diag-last-name").value.trim();
+          const email = document.getElementById("diag-email").value.trim().toLowerCase();
+          const company = document.getElementById("diag-company").value.trim();
+          const diagError = document.getElementById("diag-error");
+
+          if (!bizCategory || !roleLevel || !yearsCompany || !yearsRole) {
+            diagError.textContent = "Please select your Business Category, Role, Years at Company, and Years in Current Role in Step 1 above.";
+            diagError.style.display = "block";
+            document.getElementById("role-context-card").scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+
+          const missing = countUnanswered();
+          if (missing > 0) {
+            diagError.textContent = "Please answer every question first (or select N/A if not visible in your role). " + missing + (missing === 1 ? " question is" : " questions are") + " still blank (shaded gold).";
+            diagError.style.display = "block";
+            return;
+          }
+          if (!fName || !lName || !isValidEmail(email)) {
+            diagError.textContent = "Please enter your first name, last name, and a valid work email address.";
+            diagError.style.display = "block";
+            return;
+          }
+          diagError.style.display = "none";
+
+          const result = buildAndRenderReport(fName, lName, email, company);
+          saveSandboxState(true);
+          document.getElementById("report-output").scrollIntoView({ behavior: "smooth" });
+
+          const nowIso = new Date().toISOString();
+          const diagOptInEl = document.getElementById("diag-casl-optin");
+          const diagOptIn = diagOptInEl ? diagOptInEl.checked : false;
+          const diagConsentText = "Yes, send me occasional practical notes and updates from OLM Consulting Ltd. (Ajax, Ontario). You can unsubscribe at any time.";
+          postToGoogleSheet({
+            recordType: "diagnostic_submission",
+            firstName: fName,
+            lastName: lName,
+            email: email,
+            company: company,
+            titleRole: roleLevel,
+            source: LEAD_SOURCE,
+            offerDescription: (result.isQuick ? "Quick Pulse Diagnostic (15-Pt)" : "Broader GAIN Diagnostic (40-Pt)") + ": " + result.overallTotal + "/100",
+            originalOfferDate: ORIGINAL_OFFER_DATE,
+            requestedDate: nowIso,
+            marketingOptIn: diagOptIn,
+            consentWording: diagOptIn ? diagConsentText : "",
+            consentTimestamp: diagOptIn ? nowIso : "",
+            status: "Diagnostic Completed",
+            notes: "Category: " + result.bizCategory + " | Role: " + result.roleLevel + " | Tenure: " + result.yearsCompany + " co / " + result.yearsRole + " role | Hotspot: " + result.topThemeName + " (" + result.primaryWorkflowName + ") | Cost: " + result.costDisplay + " | " + result.scoreSummary.join(" | "),
+            researchData: {
+              submissionUuid: result.submissionUuid,
+              monthYear: nowIso.substring(0, 7),
+              track: result.isQuick ? "Quick_15" : "Broader_40",
+              bizCategory: result.bizCategory,
+              roleLevel: result.roleLevel,
+              yearsCompany: result.yearsCompany,
+              yearsRole: result.yearsRole,
+              overallScore: result.overallTotal,
+              topTheme: result.topThemeName,
+              topWorkflow: result.primaryWorkflowName,
+              themeScores: result.scoreSummary.join(" | "),
+              items: result.itemScoresMap
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
