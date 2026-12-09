@@ -102,7 +102,8 @@
     .btn-secondary {
       display: inline-block; background-color: transparent; color: #FFFFFF; font-weight: 600;
       padding: 13px 22px; border-radius: 6px; text-decoration: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.4); font-size: 1rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.4); font-size: 1rem; cursor: pointer;
+      font-family: inherit;
     }
     .btn-secondary:hover { border-color: var(--gold); background-color: rgba(255, 255, 255, 0.06); }
     .hero-card {
@@ -373,8 +374,15 @@
       #report-output { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 0; }
       .no-print { display: none !important; }
     }
-    /* Hide Google's default pill button so our native OLM button triggers the popup */
-    .gcal-hidden-trigger + button.qxCTlb { display: none !important; }
+    /* Hide Google's default pill button and ensure its popup modal has a solid background */
+    .gcal-hidden-wrap,
+    .gcal-hidden-wrap button { display: none !important; }
+    iframe[src*="calendar.google.com/calendar/appointments"],
+    iframe[src*="calendar.app.google"] {
+      background-color: #FFFFFF !important;
+      border-radius: 12px !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+    }
   </style>
   <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
   <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
@@ -415,27 +423,30 @@
           </p>
           <div class="hero-actions">
             <a href="#diagnostic" class="btn-primary">Run Structural Gap Diagnostic</a>
-            <button type="button" class="btn-secondary" onclick="openOlmDiscoveryPopup(this)">Book a 1-on-1 Discovery Call</button>
+            <button type="button" class="btn-secondary" onclick="openOlmDiscoveryPopup()">Book a 1-on-1 Discovery Call</button>
             <a href="#whitepaper" class="btn-secondary">Get the Whitepaper PDF</a>
-            <span class="gcal-hidden-trigger"></span>
-            <script>
-              (function() {
-                var target = document.currentScript;
-                window.addEventListener('load', function() {
-                  calendar.schedulingButton.load({
-                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2YMBFgJLTGvNOtLxCOK6MG9Vz9qn-uf9gZrkV_RbU9B35NJOxf9eVSvg6_zut64ASbW8txEvdA?gv=true',
-                    color: '#1B2A4A',
-                    label: 'Book a 1-on-1 Discovery Call',
-                    target,
+            <span class="gcal-hidden-wrap">
+              <script>
+                (function() {
+                  var target = document.currentScript;
+                  window.addEventListener('load', function() {
+                    if (window.calendar && calendar.schedulingButton) {
+                      calendar.schedulingButton.load({
+                        url: 'https://calendar.app.google/pB4QaL5FM5nzM89j8',
+                        color: '#1B2A4A',
+                        label: 'Book a 1-on-1 Discovery Call',
+                        target: target
+                      });
+                    }
                   });
-                });
-              })();
-              function openOlmDiscoveryPopup(btn) {
-                var gcalBtn = btn.parentElement.querySelector('button.qxCTlb');
-                if (gcalBtn) { gcalBtn.click(); }
-                else { window.open('https://calendar.app.google/pB4QaL5FM5nzM89j8', '_blank', 'noopener'); }
-              }
-            </script>
+                })();
+                function openOlmDiscoveryPopup() {
+                  var gcalBtn = document.querySelector('.gcal-hidden-wrap button');
+                  if (gcalBtn) { gcalBtn.click(); }
+                  else { window.open('https://calendar.app.google/pB4QaL5FM5nzM89j8', '_blank', 'noopener'); }
+                }
+              </script>
+            </span>
           </div>
           <p style="margin-top: 14px; font-size: 0.9rem; color: #CBD5E1; margin-bottom: 0;">
             Already have your scores or Two-Week Rescue Log? Email <a href="mailto:rob@olmconsulting.ca" style="color: var(--gold); font-weight: 700; text-decoration: none;">rob@olmconsulting.ca</a> for a free 20-minute score review.
@@ -771,7 +782,7 @@
                 </p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <button type="button" class="btn-primary" onclick="document.querySelector('button.qxCTlb') ? document.querySelector('button.qxCTlb').click() : window.open('https://calendar.app.google/pB4QaL5FM5nzM89j8', '_blank', 'noopener')">Book a 1-on-1 Discovery Call</button>
+                <button type="button" class="btn-primary" onclick="openOlmDiscoveryPopup()">Book a 1-on-1 Discovery Call</button>
                 <a href="09-olm-worksheet-two-week-owner-rescue-log.pdf" target="_blank" rel="noopener" class="btn-outline-navy">Download 2-Week Rescue Log PDF</a>
               </div>
             </div>
